@@ -1,0 +1,4 @@
+project_id = "rune-forge"
+
+[functions.rune-forge]
+verify_jwt = false

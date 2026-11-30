@@ -2,6 +2,7 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -15,213 +16,21 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9a45d' d='M16 2 30 16 16 30 2 16Z'/%3E%3Cpath fill='none' stroke='%23282017' stroke-width='1.5' d='M13 23V9l7 5-7 3 7 6'/%3E%3C/svg%3E"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&amp;family=Noto+Sans+KR:wght@400;500;700;900&amp;display=swap"
     />
-    <link rel="stylesheet" href="./src/styles.css" />
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/main.jsx"></script>
   </head>
   <body>
-    <a class="skip-link" href="#game">게임 화면으로 건너뛰기</a>
-    <header class="site-header">
-      <div class="brand">
-        룬의 연대기 <small lang="en">CHRONICLES OF THE RUNE</small>
-      </div>
-      <div class="wallet">
-        <i class="gem" aria-hidden="true"></i><span id="currency">2,500</span
-        ><small>성옥</small>
-      </div>
-    </header>
-    <main id="game" tabindex="-1">
-      <noscript
-        ><p class="notice">
+    <div id="app"></div>
+    <noscript
+      ><main>
+        <p class="notice">
           룬을 강화하려면 브라우저에서 JavaScript를 사용 설정한 뒤 새로고침해
           주세요.
-        </p></noscript
-      >
-      <section id="forgeView" class="view" aria-labelledby="forgeTitle">
-        <div class="hero">
-          <div class="panel">
-            <div class="panel-head">
-              <div class="eyebrow" lang="en" aria-hidden="true">
-                THE ANCIENT FORGE
-              </div>
-              <h1 id="forgeTitle" tabindex="-1">고대의 단조대</h1>
-            </div>
-            <div class="forge-body">
-              <div class="rune-stage" id="stage" aria-hidden="true">
-                <div id="runeArt" class="rune-art"></div>
-              </div>
-              <div class="rune-info">
-                <div class="level">
-                  <strong id="level">+0</strong><span> 강화</span>
-                </div>
-                <p class="rune-name" id="runeName">무명의 돌</p>
-                <p class="rune-attr" id="attribute">속성 미각성</p>
-                <div class="prob" id="probability">
-                  <h2>다음 강화 확률</h2>
-                  <dl class="prob-grid" id="probGrid"></dl>
-                  <p class="prob-note" id="probNote" hidden></p>
-                </div>
-                <div class="action-row">
-                  <button class="primary" type="button" id="enhanceBtn">
-                    <span aria-hidden="true">⚒ </span>강화하기
-                  </button>
-                  <button type="button" id="sellBtn">
-                    판매 <span id="salePrice" hidden></span>
-                  </button>
-                </div>
-                <div class="action-row">
-                  <button
-                    class="small book-button"
-                    type="button"
-                    id="protectBtn"
-                    aria-pressed="false"
-                  >
-                    수호의 서
-                    <span class="book-stock"
-                      >보유 <b id="protectCount">0</b>개<span
-                        id="protectNeed"
-                      ></span
-                    ></span>
-                  </button>
-                  <button
-                    class="small book-button"
-                    type="button"
-                    id="luckBtn"
-                    aria-pressed="false"
-                  >
-                    행운의 서
-                    <span class="book-stock"
-                      >보유 <b id="luckCount">0</b>개</span
-                    >
-                  </button>
-                </div>
-                <p class="forge-cost" id="cost"></p>
-                <p class="sale-note" id="saleNote" hidden>
-                  구매 후 강화에 성공하기 전에는 구매가의 최대 80%에 판매할 수
-                  있습니다.
-                </p>
-              </div>
-            </div>
-            <div class="inventory">
-              <div class="inventory-title">
-                <h2>보유 룬</h2>
-                <button class="small" type="button" id="newRune">
-                  +1강 룬 구매 <span id="newRunePrice"></span>
-                </button>
-              </div>
-              <div class="inventory-grid" id="inventory"></div>
-            </div>
-          </div>
-          <section class="panel record" aria-labelledby="recordTitle">
-            <div class="eyebrow" lang="en" aria-hidden="true">FORGE RECORD</div>
-            <h2 id="recordTitle">단조 기록</h2>
-            <p class="record-empty" id="recordEmpty">
-              룬을 강화하면 여기에 결과가 표시됩니다.
-            </p>
-            <ol class="log" id="log" aria-labelledby="recordTitle"></ol>
-          </section>
-        </div>
-      </section>
-
-      <section id="shopView" class="view" aria-labelledby="shopTitle" hidden>
-        <div class="panel">
-          <div class="panel-head">
-            <div class="eyebrow" lang="en" aria-hidden="true">
-              RELIC MERCHANT
-            </div>
-            <h1 id="shopTitle" tabindex="-1">유물 상점</h1>
-          </div>
-          <p class="notice">
-            수호의 서는 파괴될 때만 소모됩니다. 행운의 서는 적용한 강화 1회에
-            소모됩니다. 5개 이상 묶음 구매 시 10% 할인됩니다.
-          </p>
-          <div class="section-grid" id="shopGrid"></div>
-        </div>
-      </section>
-
-      <section
-        id="exhibitView"
-        class="view"
-        aria-labelledby="exhibitTitle"
-        hidden
-      >
-        <div class="panel">
-          <div class="panel-head">
-            <div class="eyebrow" lang="en" aria-hidden="true">
-              HALL OF ETERNITY
-            </div>
-            <h1 id="exhibitTitle" tabindex="-1">영원의 전시관</h1>
-          </div>
-          <div class="display-layout">
-            <form class="exhibit-card" id="exhibitForm">
-              <h2>나의 룬 전시</h2>
-              <p class="exhibit-hint">
-                +10강 이상의 룬을 최대 9개까지 전시할 수 있습니다.
-              </p>
-              <div id="exhibitSelect">
-                <label for="exRune">전시할 룬</label>
-                <select id="exRune" required></select>
-              </div>
-              <p class="empty" id="exhibitUnavailable" hidden></p>
-              <label for="comment">코멘트 <span>(선택)</span></label>
-              <textarea
-                id="comment"
-                maxlength="180"
-                placeholder="이 룬에 대한 코멘트를 남겨보세요."
-              ></textarea>
-              <button class="primary" type="submit" id="exhibitBtn">
-                전시하기
-              </button>
-            </form>
-            <section class="exhibit-card" aria-labelledby="collectionTitle">
-              <h2 id="collectionTitle" tabindex="-1">
-                전시 중인 룬 <span id="exhibitCount">0</span> / 9
-              </h2>
-              <div class="exhibit-list" id="exhibitList"></div>
-            </section>
-          </div>
-        </div>
-      </section>
-      <footer>ANCIENT RUNES · 강화는 운명, 전시는 영원</footer>
-    </main>
-    <nav class="bottom-nav" aria-label="게임 화면">
-      <button
-        class="nav-btn"
-        type="button"
-        data-view="shopView"
-        aria-controls="shopView"
-      >
-        상점
-      </button>
-      <button
-        class="nav-btn active"
-        type="button"
-        data-view="forgeView"
-        aria-controls="forgeView"
-        aria-current="page"
-      >
-        단조
-      </button>
-      <button
-        class="nav-btn"
-        type="button"
-        data-view="exhibitView"
-        aria-controls="exhibitView"
-      >
-        전시
-      </button>
-    </nav>
-    <div
-      class="toast"
-      id="toast"
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-    ></div>
+        </p>
+      </main></noscript
+    >
   </body>
 </html>

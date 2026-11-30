@@ -13,6 +13,11 @@
     "test": "node --test"
   },
   "devDependencies": {
-    "vite": "^8.4.0"
+    "@electric-sql/pglite": "0.6.1",
+    "vite": "^8.4.0",
+    "vite-plugin-solid": "2.11.17"
+  },
+  "dependencies": {
+    "solid-js": "1.9.20"
   }
 }
