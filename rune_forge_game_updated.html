@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>룬의 연대기 — Rune Forge</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+:root{--bg:#0c0e13;--panel:#151922;--panel2:#1b202b;--line:#303744;--gold:#e9b968;--muted:#8e98a9;--text:#e9e7e1;--orange:#f19b48;--cyan:#83c9d7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#293044 0%,#11141b 45%,#090b10 100%);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:1px solid #555b68;color:#f1eee7;background:linear-gradient(#303642,#1b2029);padding:11px 16px;border-radius:8px;transition:.16s;box-shadow:inset 0 1px #ffffff0d}button:hover:not(:disabled){border-color:var(--gold);filter:brightness(1.12);transform:translateY(-1px)}button:disabled{opacity:.35;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#b87a36,#75451e);border-color:#e4ae64;color:#fff4df;font-weight:900}.danger{border-color:#8d4a4a;color:#f4b0a9}.small{padding:7px 10px;font-size:12px}
+header{max-width:1200px;margin:auto;padding:24px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-family:'Gowun Batang',serif;letter-spacing:3px;color:#f4d9a3;font-size:24px}.brand small{display:block;font:10px 'Noto Sans KR';letter-spacing:4px;color:#7f8998;margin-top:3px}
+.wallet{display:flex;gap:10px;align-items:center;border:1px solid #3a414e;background:#11151d;padding:10px 14px;border-radius:10px;color:#f4c17d;font-weight:900;white-space:nowrap}.gem{display:inline-block;width:12px;height:12px;background:linear-gradient(135deg,#ffd18a,#de6e26);transform:rotate(45deg);border:1px solid #ffe0a8;box-shadow:0 0 10px #f18d3a55}
+main{max-width:1200px;margin:0 auto;padding:10px 22px 100px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:stretch}
+.panel{background:linear-gradient(145deg,#1a1f29ed,#11151cfa);border:1px solid #343b48;border-radius:14px;box-shadow:0 16px 45px #0003,inset 0 1px #ffffff08;overflow:hidden}.panel-head{padding:17px 20px;border-bottom:1px solid #303744;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:3px;color:#9da7b7}.panel h2{font-family:'Gowun Batang',serif;font-size:20px;margin:4px 0 0;color:#f0d5a2}.forge-body{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center}
+.rune-stage{min-height:320px;display:flex;align-items:center;justify-content:center;position:relative;background:radial-gradient(ellipse at center,#28303e66,transparent 65%);overflow:hidden}
+.rune-stage:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #d8b87919;border-radius:50%;box-shadow:0 0 0 18px #d8b87908,0 0 0 38px #d8b87905}
+.rune-svg{width:min(100%,310px);height:310px;filter:drop-shadow(0 14px 25px #0008);transition:filter .3s,transform .3s}
+.rune-svg.glow{filter:drop-shadow(0 0 15px var(--runeGlow)) drop-shadow(0 14px 25px #0008)}
+.rune-svg.ether-rune{animation:etherHue 4s linear infinite}
+.attribute-ether{animation:etherText 4s linear infinite}
+@keyframes etherHue{to{filter:hue-rotate(360deg) drop-shadow(0 0 17px #d98cff) drop-shadow(0 14px 25px #0008)}}
+@keyframes etherText{0%,100%{color:#e8a6ef;border-color:#e8a6ef}33%{color:#8bdcff;border-color:#8bdcff}66%{color:#ffe18b;border-color:#ffe18b}}
+.forge-particle{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,#fff9c9 0 18%,#ffb347 35%,#f05b2d 70%,transparent 75%);box-shadow:0 0 9px 3px #ff8b35;animation:sparkFly .75s ease-out forwards}
+@keyframes sparkFly{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}65%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.05)}}
+.lightning-bolt{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;overflow:visible}
+.lightning-bolt path{fill:none;stroke:#e8f8ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #79cfff) drop-shadow(0 0 12px #b9eaff);stroke-dasharray:260;stroke-dashoffset:260;animation:boltFlash .42s ease-out forwards}
+@keyframes boltFlash{0%{opacity:0;stroke-dashoffset:260}12%{opacity:1}55%{opacity:1;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:0}}
+.rune-svg.hit{animation:hit .48s ease-out}.rune-svg.broken{animation:shatter .6s ease-in forwards}
+@keyframes hit{0%{transform:rotate(0) scale(1)}30%{transform:rotate(-12deg) scale(1.08)}65%{transform:rotate(10deg) scale(.98)}100%{transform:rotate(0) scale(1)}}
+@keyframes shatter{0%{transform:scale(1);opacity:1}100%{transform:scale(1.3) rotate(20deg);opacity:0;filter:blur(8px)}}
+.rune-info{text-align:center}.level{font-family:'Gowun Batang',serif;font-size:46px;color:#f3d9a6;line-height:1.1}.level span{font-size:15px;color:#9ba4b1}.rune-name{margin:10px 0;color:#bfc6d0;font-size:13px}.rune-attr{display:inline-block;border:1px solid #59616e;border-radius:100px;padding:5px 13px;font-size:11px;color:#d6dce5;margin-bottom:17px}
+.prob{background:#10141b;border:1px solid #303744;border-radius:9px;padding:12px;text-align:left;font-size:12px;color:#aab3c0}.prob strong{color:#f0d6a2;display:block;margin-bottom:8px}.prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}.prob-grid span{display:flex;justify-content:space-between}
+.action-row{display:flex;gap:8px;margin-top:14px}.action-row button{flex:1}
+.inventory{padding:18px}.inventory-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.inventory-title h3{margin:0;font-family:'Gowun Batang';font-size:18px;color:#e8d2a5}.inventory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.inv-card{background:#10141b;border:1px solid #303744;border-radius:9px;padding:11px;text-align:center;cursor:pointer;position:relative}.inv-card.active{border-color:#e5b66e;box-shadow:0 0 0 1px #e5b66e33}.inv-card svg{width:55px;height:55px;display:block;margin:0 auto 5px}.inv-card b{font-size:13px}.inv-card small{display:block;color:#929cac;font-size:10px;margin-top:3px}.empty{padding:22px;color:#7f8998;text-align:center;border:1px dashed #39404d;border-radius:10px;font-size:12px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#0b0e14ed;backdrop-filter:blur(15px);border-top:1px solid #343b48;display:flex;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:8px}.nav-btn{width:150px;background:transparent;border-color:transparent;color:#9099a7;box-shadow:none}.nav-btn.active{color:#f1d6a0;background:#242833;border-color:#4a4f5a}
+.view{display:none}.view.active{display:block}.section{margin-top:18px}.section-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.shop-card{padding:16px;display:flex;flex-direction:column;gap:10px}.shop-card h3{margin:0;color:#eed5a4;font-family:'Gowun Batang';font-size:17px}.shop-card p{margin:0;color:#9ca6b4;font-size:12px;line-height:1.7;min-height:40px}.price{color:#f1b66f;font-weight:900;font-size:13px}.buy-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.qty{display:flex;gap:5px;flex-wrap:wrap}.qty button{padding:5px 8px;font-size:11px}.qty button.selected{border-color:var(--gold);color:#f4d6a0}.shop-card button.buy{width:100%}
+.notice{padding:11px 14px;border:1px solid #47404a;background:#201b22;color:#c7b8a8;border-radius:8px;font-size:12px;margin:14px 0}
+.display-layout{display:grid;grid-template-columns:1fr 1fr;gap:15px}.exhibit-card{padding:17px}.exhibit-card textarea{width:100%;min-height:80px;resize:vertical;background:#0e1219;color:#e9e7e1;border:1px solid #3a414e;border-radius:8px;padding:10px;font:12px 'Noto Sans KR';margin:10px 0}.exhibit-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.exhibit-item{border:1px solid #3b424f;background:#11151c;border-radius:10px;padding:13px;text-align:center}.exhibit-item svg{width:90px;height:90px}.exhibit-item h3{margin:5px 0;color:#e8c88e;font-size:13px}.exhibit-item p{font-size:11px;color:#9aa4b2;min-height:28px}.exhibit-item button{font-size:11px;padding:6px}
+.log{font-size:12px;color:#9da7b5;line-height:1.8;max-height:120px;overflow:auto}.log .good{color:#a5d5b0}.log .bad{color:#e59a92}.log .crit{color:#f6d276}
+.toast{position:fixed;top:22px;left:50%;transform:translate(-50%,-20px);opacity:0;pointer-events:none;z-index:40;padding:12px 20px;border:1px solid #a17c49;background:#1e1b18;color:#f4d7a1;border-radius:10px;font-weight:900;box-shadow:0 12px 35px #0008;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.result-text{position:absolute;z-index:3;font-family:'Gowun Batang';font-size:28px;font-weight:bold;text-shadow:0 3px 12px #000;animation:floatup 1.2s forwards;pointer-events:none}.result-text.good{color:#9ce3b0}.result-text.crit{color:#ffe58c}.result-text.bad{color:#d9dce3}.result-text.boom{color:#ff8b78}
+@keyframes floatup{0%{opacity:0;transform:translateY(18px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1)}}
+footer{text-align:center;color:#586170;font-size:10px;padding:25px}
+@media(max-width:800px){header{padding:18px 14px}.brand{font-size:19px}main{padding:8px 12px 100px}.hero{grid-template-columns:1fr}.forge-body{grid-template-columns:1fr}.rune-stage{min-height:250px}.rune-svg{height:260px}.section-grid{grid-template-columns:1fr 1fr}.display-layout{grid-template-columns:1fr}.exhibit-list{grid-template-columns:repeat(2,1fr)}.wallet{font-size:12px;padding:8px 10px}}
+@media(max-width:430px){.section-grid{grid-template-columns:1fr}.inventory-grid{grid-template-columns:repeat(3,1fr)}.nav-btn{width:auto;flex:1;padding:11px 5px;font-size:12px}.level{font-size:38px}}
+</style></head>
+<body>
+<header><div class="brand">룬의 연대기<small>CHRONICLES OF THE RUNE</small></div><div class="wallet"><i class="gem"></i><span id="currency">2,500</span><small> 성옥</small></div></header>
+<main>
+<section id="forgeView" class="view active">
+<div class="hero">
+<div class="panel">
+<div class="panel-head"><div><div class="eyebrow">THE ANCIENT FORGE</div><h2>고대의 단조대</h2></div><span class="eyebrow">01 / FORGE</span></div>
+<div class="forge-body">
+<div class="rune-stage" id="stage"><svg id="mainRune" class="rune-svg" viewBox="0 0 300 300" aria-label="현재 룬"></svg></div>
+<div class="rune-info"><div class="level" id="level">+0<span> 강화</span></div><div class="rune-name" id="runeName">무명의 돌</div><div class="rune-attr" id="attribute">속성 미각성</div>
+<div class="prob"><strong>다음 강화 확률</strong><div class="prob-grid" id="probGrid"></div></div>
+<div class="action-row"><button class="primary" id="enhanceBtn">⚒ 강화하기</button><button id="sellBtn">판매</button></div>
+<div class="action-row"><button class="small" id="protectBtn">수호의 서 <b id="protectCount">0</b></button><button class="small" id="luckBtn">행운의 서 <b id="luckCount">0</b></button></div>
+<div class="eyebrow" style="margin-top:12px">강화 비용 <b id="cost" style="color:#eab96f">50</b> 성옥</div>
+</div></div>
+<div class="inventory"><div class="inventory-title"><h3>보유 룬</h3><button class="small" id="newRune">+ 룬 구매</button></div><div class="inventory-grid" id="inventory"></div></div>
+</div>
+<div class="panel section" style="padding:16px 20px"><div class="eyebrow">FORGE RECORD</div><div class="log" id="log">단조 기록이 이곳에 남습니다. 룬을 강화해 고대의 힘을 깨우세요.</div></div>
+</section>
+<section id="shopView" class="view">
+<div class="panel"><div class="panel-head"><div><div class="eyebrow">RELIC MERCHANT</div><h2>유물 상점</h2></div><span class="eyebrow">02 / SHOP</span></div>
+<div class="notice">수호의 서는 파괴를 1회 막아줍니다. 행운의 서는 다음 강화의 성공·크리티컬 확률을 2배로 높입니다. 강화 1회당 각 1개만 사용할 수 있습니다.</div>
+<div class="section-grid" id="shopGrid"></div></div></section>
+<section id="exhibitView" class="view">
+<div class="panel"><div class="panel-head"><div><div class="eyebrow">HALL OF ETERNITY</div><h2>영원의 전시관</h2></div><span class="eyebrow">03 / EXHIBITION</span></div>
+<div class="display-layout section"><div class="exhibit-card"><h3 style="margin:0;color:#e9d1a3;font-family:'Gowun Batang'">나의 룬 전시</h3><p style="color:#98a2b0;font-size:12px">+10강 이상의 룬을 최대 9개까지 전시할 수 있습니다.</p><div id="exhibitSelect"></div><textarea id="comment" maxlength="180" placeholder="이 룬에 대한 나만의 코멘트를 남겨보세요."></textarea><button class="primary" id="exhibitBtn">전시하기</button></div><div class="exhibit-card"><div class="eyebrow">YOUR COLLECTION</div><h3 style="font-family:'Gowun Batang';color:#e9d1a3">전시 중인 룬 <span id="exhibitCount">0</span> / 9</h3><div class="exhibit-list" id="exhibitList"></div></div></div></div></section>
+<footer>ANCIENT RUNES · 강화는 운명, 전시는 영원</footer>
+</main>
+<nav class="bottom-nav"><button class="nav-btn active" data-view="shopView">상점</button><button class="nav-btn" data-view="forgeView">단조</button><button class="nav-btn" data-view="exhibitView">전시</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const rates=[
+[85,5,10,0],[80,5,15,0],[75,5,20,0],[70,5,25,0],[65,5,30,0],
+[60,5,30,5],[55,5,30,10],[50,5,30,15],[45,5,30,20],
+[40,0,35,25],[35,0,35,30],[30,0,35,35],[25,0,35,40],[20,0,35,45],[15,0,35,50],[12,0,33,55],[10,0,30,60],[8,0,27,65],[5,0,25,70]
+];
+const attrs=[['불','#e45b4f'],['물','#5ca9e8'],['바람','#72c78d'],['전기','#b18bea'],['땅','#df9a4b'],['빛','#f1d36b'],['어둠','#777d8d'],['에테르','#e8a6ef']];
+const attrWeights=[15,15,15,15,15,10,10,5];
+let currency=2500,idSeq=2,selected=1,protect=0,luck=0,protectUsed=false,luckUsed=false;
+let runes=[{id:1,level:0,attr:null},{id:2,level:0,attr:null}];
+let exhibits=[],shopQty=1;
+function attrPick(){let r=Math.random()*100,s=0;for(let i=0;i<attrs.length;i++){s+=attrWeights[i];if(r<s)return i;}return 7}
+function makeRune(level){return {id:++idSeq,level,attr:level>0?attrPick():null}}
+function current(){return runes.find(r=>r.id===selected)}
+function color(r){return r.attr===null?'#858b95':attrs[r.attr][1]}
+function runeSVG(r,small=false){
+ let lv=r.level,c=color(r),glow=lv>=10,ether=r.attr===7,shape=lv>=20?'star':lv>=15?'hex':lv>=10?'circle':lv>=5?'diamond':'rock';
+ let path='';
+ if(shape==='rock')path='<path d="M89 79 133 53 185 68 221 113 208 173 164 220 104 208 69 160 61 116Z" />';
+ if(shape==='diamond')path='<path d="M150 38 246 150 150 262 54 150Z" />';
+ if(shape==='circle')path='<circle cx="150" cy="150" r="91"/>';
+ if(shape==='hex')path='<path d="M150 35 235 84 235 185 150 235 65 185 65 84Z"/>';
+ if(shape==='star')path='<path d="M150 25 180 112 273 115 201 173 225 265 150 211 75 265 99 173 27 115 120 112Z"/>';
+ let cracks=lv<5?'<path d="M111 87 134 128 111 160 148 182 169 139 194 111M134 128 177 119M148 182 139 211" />':'<path d="M150 75 137 142 175 165 150 220M137 142 95 154M175 165 213 145" />';
+ return `<svg viewBox="0 0 300 300" class="${[lv>=10?'glow':'',ether?'ether-rune':''].filter(Boolean).join(' ')}" style="--runeGlow:${c}" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="stone${r.id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${lv===0?'#a8adb3':c}" stop-opacity=".95"/><stop offset=".45" stop-color="${lv===0?'#666d77':c}" stop-opacity=".68"/><stop offset="1" stop-color="#161b24"/></linearGradient><radialGradient id="shine${r.id}"><stop stop-color="${c}" stop-opacity=".65"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient></defs>
+ ${glow?`<circle cx="150" cy="150" r="${lv>=15?125:112}" fill="url(#shine${r.id})" opacity="${lv>=15?.8:.45}"/>`:''}
+ <g stroke="${c}" stroke-width="${shape==='rock'?3:4}" stroke-linejoin="round" fill="url(#stone${r.id})">${path}</g>
+ <g stroke="${lv===0?'#c4c7cb':'#fff4d0'}" stroke-opacity="${lv===0?.35:.65}" stroke-width="2" fill="none" stroke-linecap="round">${cracks}</g>
+ <g fill="none" stroke="${c}" stroke-opacity=".55" stroke-width="1.4"><path d="M150 95v-24m0 158v-24M95 150H71m158 0h-24"/></g>
+ <g fill="${lv===0?'#bfc4ca':c}" font-family="serif" font-size="18" opacity=".8" text-anchor="middle"><text x="150" y="157">ᚱ ᚢ ᚾ</text></g>
+ ${lv>=10?`<circle cx="150" cy="150" r="${lv>=15?117:104}" fill="none" stroke="${c}" stroke-width="${lv>=15?3:1.5}" stroke-dasharray="${lv>=15?'3 7':'2 9'}" opacity=".8"/>`:''}
+ ${lv>=20?'<g fill="#fff4bd"><circle cx="150" cy="15" r="3"/><circle cx="285" cy="150" r="3"/><circle cx="150" cy="285" r="3"/><circle cx="15" cy="150" r="3"/></g>':''}</svg>`;
+}
+function fmt(n){return Math.round(n).toLocaleString('ko-KR')}
+function cost(l){return Math.round(50*Math.pow(1.3,l))}
+function sale(l,attr=null){
+ if(l===0)return 0;
+ const base=150*Math.pow(1.5,l-1);
+ const multiplier=attr===5||attr===6?1.4:attr===7?2:1;
+ return Math.round(base*multiplier);
+}
+function update(){
+ $('currency').textContent=fmt(currency);$('protectCount').textContent=protect;$('luckCount').textContent=luck;
+ let r=current();if(!r){$('mainRune').innerHTML='';return}
+ $('mainRune').outerHTML=runeSVG(r).replace('<svg','<svg id="mainRune"');
+ $('level').innerHTML='+'+r.level+'<span> 강화</span>';
+ $('runeName').textContent=r.level===0?'무명의 돌':r.level>=20?'성좌의 룬':r.level>=15?'각성 육각 룬':r.level>=10?'광휘의 원 룬':r.level>=5?'각인된 룬':'깨어난 돌';
+ $('attribute').textContent=r.attr===null?'속성 미각성':attrs[r.attr][0]+' 속성';
+  $('attribute').classList.toggle('attribute-ether',r.attr===7);
+  $('attribute').style.borderColor=color(r);if(r.attr!==7)$('attribute').style.color=color(r);
+ $('cost').textContent=fmt(cost(r.level));$('enhanceBtn').disabled=r.level>=20||currency<cost(r.level);
+ $('sellBtn').disabled=r.level===0;
+ let p=r.level<20?rates[r.level]:[0,0,0,0];if(luck>0&&!luckUsed){p=[p[0]*2,p[1]*2,p[2],p[3]];let sum=p.reduce((a,b)=>a+b,0);if(sum>100){p[0]*=100/sum;p[1]*=100/sum;p[2]*=100/sum;p[3]*=100/sum}}
+ $('probGrid').innerHTML=['성공','크리티컬','실패','파괴'].map((n,i)=>`<span>${n}<b>${p[i].toFixed(p[i]%1?1:0)}%</b></span>`).join('');
+ $('inventory').innerHTML=runes.map(x=>`<div class="inv-card ${x.id===selected?'active':''}" onclick="selectRune(${x.id})">${runeSVG(x,true)}<b>+${x.level} 룬</b><small>${x.attr===null?'미각성':attrs[x.attr][0]+' 속성'}</small></div>`).join('')||'<div class="empty">보유한 룬이 없습니다.</div>';
+ $('protectBtn').disabled=protect===0||protectUsed;$('luckBtn').disabled=luck===0||luckUsed;
+ renderShop();renderExhibits();
+}
+function selectRune(id){selected=id;protectUsed=false;luckUsed=false;update()}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function log(msg,cls=''){ $('log').innerHTML=`<span class="${cls}">[${new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}] ${msg}</span><br>`+$('log').innerHTML}
+function spawnSparks(){
+ const stage=$('stage');
+ for(let i=0;i<18;i++){
+  const particle=document.createElement('i');
+  const angle=Math.random()*Math.PI*2,distance=75+Math.random()*95;
+  particle.className='forge-particle';
+  particle.style.setProperty('--dx',`${Math.cos(angle)*distance}px`);
+  particle.style.setProperty('--dy',`${Math.sin(angle)*distance}px`);
+  particle.style.animationDelay=`${Math.random()*90}ms`;
+  stage.appendChild(particle);
+  particle.addEventListener('animationend',()=>particle.remove(),{once:true});
+ }
+}
+function spawnLightning(){
+ const stage=$('stage'),svgNS='http://www.w3.org/2000/svg';
+ const overlay=document.createElementNS(svgNS,'svg');
+ overlay.setAttribute('viewBox','0 0 300 300');overlay.setAttribute('class','lightning-bolt');
+ const bolt=document.createElementNS(svgNS,'path');
+ const startX=70+Math.random()*160,startY=25+Math.random()*45;
+ const endX=90+Math.random()*120,endY=245+Math.random()*30;
+ const points=[[startX,startY]];
+ for(let i=1;i<6;i++){
+  const t=i/6;points.push([startX+(endX-startX)*t+(Math.random()-.5)*48,startY+(endY-startY)*t]);
+ }
+ points.push([endX,endY]);
+ bolt.setAttribute('d',points.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' '));
+ overlay.appendChild(bolt);stage.appendChild(overlay);
+ overlay.addEventListener('animationend',()=>overlay.remove(),{once:true});
+ setTimeout(()=>overlay.remove(),600);
+}
+function showResult(msg,cls){let el=document.createElement('div');el.className='result-text '+cls;el.textContent=msg;$('stage').appendChild(el);setTimeout(()=>el.remove(),1300)}
+$('enhanceBtn').onclick=()=>{
+ let r=current();if(!r||r.level>=20)return;let price=cost(r.level);if(currency<price)return;
+ currency-=price;spawnSparks();let p=rates[r.level].slice();
+ if(luck>0&&luckUsed){luck--;p[0]*=2;p[1]*=2;let sum=p.reduce((a,b)=>a+b,0);if(sum>100){let factor=100/sum;p=p.map(v=>v*factor)}}
+ let roll=Math.random()*100,acc=0,out=3;for(let i=0;i<4;i++){acc+=p[i];if(roll<acc){out=i;break}}
+ let svg=$('mainRune');
+ if(out===0){r.level++;if(!r.attr)r.attr=attrPick();showResult('성공!','good');log(`+${r.level} 강화 성공!`,'good')}
+ else if(out===1){spawnLightning();r.level+=2;if(!r.attr)r.attr=attrPick();r.level=Math.min(20,r.level);showResult('크리티컬!!','crit');log(`크리티컬! +${r.level} 룬 획득`,'crit')}
+ else if(out===2){showResult('실패','bad');log(`강화 실패. +${r.level} 유지`,'')}
+ else if(protect>0&&protectUsed){protect--;showResult('수호 발동!','good');log('수호의 서가 룬 파괴를 막았습니다.','good')}
+ else{showResult('파괴..','boom');svg.classList.add('broken');log(`+${r.level} 룬이 파괴되었습니다.`,'bad');setTimeout(()=>{runes=runes.filter(x=>x.id!==r.id);if(exhibits.some(e=>e.runeId===r.id))exhibits=exhibits.filter(e=>e.runeId!==r.id);if(!runes.length){let nr=makeRune(0);runes.push(nr);selected=nr.id;toast('룬이 파괴되어 무명의 돌을 지급했습니다.')}else selected=runes[0].id;protectUsed=false;luckUsed=false;update()},550)}
+ protectUsed=false;luckUsed=false;
+ svg=$('mainRune');if(out!==3){svg.classList.remove('hit');void svg.offsetWidth;svg.classList.add('hit')}
+ update();
+};
+$('sellBtn').onclick=()=>{let r=current();if(!r||r.level<1)return;let gain=sale(r.level,r.attr);currency+=gain;log(`+${r.level} 룬을 ${fmt(gain)} 성옥에 판매했습니다.`,'good');runes=runes.filter(x=>x.id!==r.id);if(!runes.length){let nr=makeRune(0);runes.push(nr);selected=nr.id} else selected=runes[0].id;protectUsed=false;luckUsed=false;toast(`+${fmt(gain)} 성옥 획득`);update()};
+$('newRune').onclick=()=>buyRune(100,1);
+function buyRune(price,lv){if(currency<price){toast('성옥이 부족합니다.');return}currency-=price;let r=makeRune(lv);runes.push(r);selected=r.id;protectUsed=false;luckUsed=false;log(`새로운 +${lv} 룬을 구매했습니다.`,'good');update();toast(`+${lv} 룬 획득`)}
+$('protectBtn').onclick=()=>{if(protect>0&&!protectUsed){protectUsed=true;update();toast('이번 강화에 수호의 서가 적용됩니다.')}};
+$('luckBtn').onclick=()=>{if(luck>0&&!luckUsed){luckUsed=true;update();toast('이번 강화에 행운의 서가 적용됩니다.')}};
+const items=[
+ {id:'protect',name:'수호의 서',desc:'다음 파괴 결과를 1회 막아 룬을 보존합니다.',price:900,type:'book'},
+ {id:'luck',name:'행운의 서',desc:'다음 강화의 성공 및 크리티컬 확률을 2배로 높입니다.',price:500,type:'book'},
+ {id:'rune1',name:'무너진 룬',desc:'랜덤 속성을 지닌 +1강 룬을 획득합니다.',price:100,lv:1},
+ {id:'rune5',name:'정제된 룬',desc:'랜덤 속성을 지닌 +5강 룬을 획득합니다.',price:1000,lv:5},
+ {id:'rune10',name:'달빛 관측 카드',desc:'랜덤 속성을 지닌 +10강 룬을 획득합니다.',price:15000,lv:10}
+];
+function renderShop(){
+ $('shopGrid').innerHTML=items.map(it=>`<div class="panel shop-card"><h3>${it.name}</h3><p>${it.desc}</p>${it.type==='book'?`<div class="qty">${[1,5,10,20].map(q=>`<button class="${shopQty===q?'selected':''}" onclick="setQty(${q})">${q}개</button>`).join('')}</div>`:''}<div class="buy-row"><span class="price"><i class="gem"></i> ${fmt(it.price*(it.type==='book'?shopQty:1))}${it.type==='book'&&shopQty>1?` <small style="color:#88c99a">(-10%)</small>`:''}</span></div><button class="buy primary" onclick="purchase('${it.id}')">구매</button></div>`).join('');
+}
+window.setQty=q=>{shopQty=q;renderShop()}
+window.purchase=id=>{let it=items.find(x=>x.id===id),q=it.type==='book'?shopQty:1,price=it.price*q;if(it.type==='book'&&q>1)price=Math.round(it.price*q*.9);if(currency<price){toast('성옥이 부족합니다.');return}currency-=price;if(id==='protect')protect+=q;else if(id==='luck')luck+=q;else {let r=makeRune(it.lv);runes.push(r);selected=r.id;protectUsed=false;luckUsed=false;log(`새로운 +${it.lv} 룬을 구매했습니다.`,'good');}toast(`${it.name} ${q}개 구매`);update()};
+function renderExhibits(){
+ $('exhibitCount').textContent=exhibits.length;
+ let elig=runes.filter(r=>r.level>=10);
+ $('exhibitSelect').innerHTML=elig.length?`<select id="exRune" style="width:100%;padding:10px;background:#10141b;color:#eee;border:1px solid #3a414e;border-radius:8px">${elig.map(r=>`<option value="${r.id}">+${r.level} ${r.attr===null?'룬':attrs[r.attr][0]+' 룬'}</option>`).join('')}</select>`:'<div class="empty">전시 가능한 +10강 룬이 없습니다.</div>';
+ $('exhibitBtn').disabled=!elig.length||exhibits.length>=9;
+ $('exhibitList').innerHTML=exhibits.map((e,i)=>{let r=e.rune;return `<div class="exhibit-item">${runeSVG(r,true)}<h3>+${r.level} ${r.attr===null?'룬':attrs[r.attr][0]}</h3><p>${escapeHtml(e.comment||'코멘트 없음')}</p><button onclick="removeExhibit(${i})">철회</button></div>`}).join('')||'<div class="empty">아직 전시된 룬이 없습니다.</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('exhibitBtn').onclick=()=>{let rid=+$('exRune').value,r=runes.find(x=>x.id===rid);if(!r||r.level<10||exhibits.length>=9)return;if(exhibits.some(e=>e.runeId===rid)){toast('이미 전시 중인 룬입니다.');return}exhibits.push({runeId:rid,rune:{...r},comment:$('comment').value.trim()});$('comment').value='';update();toast('룬을 전시했습니다.')};
+window.removeExhibit=i=>{exhibits.splice(i,1);update()};
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===btn.dataset.view));update()});
+update();
+</script></body></html>
