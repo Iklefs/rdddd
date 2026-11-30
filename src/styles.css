@@ -1,0 +1,1105 @@
+:root {
+  --bg: #0c0e13;
+  --panel: #151922;
+  --panel2: #1b202b;
+  --line: #303744;
+  --gold: #e9b968;
+  --muted: #8e98a9;
+  --text: #e9e7e1;
+  --orange: #f19b48;
+  --cyan: #83c9d7;
+}
+
+html {
+  scroll-padding-bottom: calc(82px + env(safe-area-inset-bottom));
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: radial-gradient(
+    ellipse at 50% -20%,
+    #293044 0%,
+    #11141b 45%,
+    #090b10 100%
+  );
+  color: var(--text);
+  font-family: "Noto Sans KR", sans-serif;
+  min-height: 100vh;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #555b68;
+  color: #f1eee7;
+  background: linear-gradient(#303642, #1b2029);
+  padding: 11px 16px;
+  border-radius: 8px;
+  transition: 0.16s;
+  box-shadow: inset 0 1px #ffffff0d;
+}
+button:hover:not(:disabled) {
+  border-color: var(--gold);
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.primary {
+  background: linear-gradient(135deg, #8e5729, #75451e);
+  border-color: #e4ae64;
+  color: #fff4df;
+  font-weight: 900;
+}
+.small {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.site-header {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 22px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.brand {
+  font-family: "Gowun Batang", serif;
+  letter-spacing: 3px;
+  color: #f4d9a3;
+  font-size: 24px;
+}
+.brand small {
+  display: block;
+  font: 10px "Noto Sans KR";
+  letter-spacing: 4px;
+  color: #7f8998;
+  margin-top: 3px;
+}
+.wallet {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid #3a414e;
+  background: #11151d;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #f4c17d;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.gem {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: linear-gradient(135deg, #ffd18a, #de6e26);
+  transform: rotate(45deg);
+  border: 1px solid #ffe0a8;
+  box-shadow: 0 0 10px #f18d3a55;
+}
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 22px 100px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 18px;
+  align-items: start;
+}
+.panel {
+  background: linear-gradient(145deg, #1a1f29ed, #11151cfa);
+  border: 1px solid #343b48;
+  border-radius: 14px;
+  box-shadow:
+    0 16px 45px #0003,
+    inset 0 1px #ffffff08;
+  overflow: hidden;
+}
+.panel-head {
+  padding: 17px 20px;
+  border-bottom: 1px solid #303744;
+  display: block;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9da7b7;
+}
+.panel h1 {
+  font-family: "Gowun Batang", serif;
+  font-size: 20px;
+  margin: 4px 0 0;
+  color: #f0d5a2;
+}
+.forge-body {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  align-items: center;
+}
+.rune-stage {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at center, #28303e66, transparent 65%);
+  overflow: hidden;
+}
+.rune-stage::before {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border: 1px solid #d8b87919;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 18px #d8b87908,
+    0 0 0 38px #d8b87905;
+}
+.rune-svg {
+  width: min(100%, 310px);
+  height: 310px;
+  filter: drop-shadow(0 14px 25px #0008);
+  transition:
+    filter 0.3s,
+    transform 0.3s;
+}
+.rune-svg.glow {
+  filter: drop-shadow(0 0 15px var(--rune-glow)) drop-shadow(0 14px 25px #0008);
+}
+.rune-svg.ether-rune {
+  animation: etherHue 4s linear infinite;
+}
+.attribute-ether {
+  animation: etherText 4s linear infinite;
+}
+@keyframes etherHue {
+  to {
+    filter: hue-rotate(360deg) drop-shadow(0 0 17px #d98cff)
+      drop-shadow(0 14px 25px #0008);
+  }
+}
+@keyframes etherText {
+  0%,
+  100% {
+    color: #e8a6ef;
+    border-color: #e8a6ef;
+  }
+  33% {
+    color: #8bdcff;
+    border-color: #8bdcff;
+  }
+  66% {
+    color: #ffe18b;
+    border-color: #ffe18b;
+  }
+}
+.forge-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    #fff9c9 0 18%,
+    #ffb347 35%,
+    #f05b2d 70%,
+    transparent 75%
+  );
+  box-shadow: 0 0 9px 3px #ff8b35;
+  animation: sparkFly 0.75s ease-out forwards;
+}
+@keyframes sparkFly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy)))
+      scale(0.05);
+  }
+}
+.lightning-bolt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6;
+  pointer-events: none;
+  overflow: visible;
+}
+.lightning-bolt path {
+  fill: none;
+  stroke: #e8f8ff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px #79cfff) drop-shadow(0 0 12px #b9eaff);
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: boltFlash 0.42s ease-out forwards;
+}
+@keyframes boltFlash {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 260;
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+.rune-svg.hit {
+  animation: hit 0.48s ease-out;
+}
+.rune-svg.broken {
+  animation: shatter 0.6s ease-in forwards;
+}
+@keyframes hit {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  30% {
+    transform: rotate(-12deg) scale(1.08);
+  }
+  65% {
+    transform: rotate(10deg) scale(0.98);
+  }
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}
+@keyframes shatter {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3) rotate(20deg);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+.rune-info {
+  text-align: center;
+}
+.level {
+  font-family: "Gowun Batang", serif;
+  font-size: 46px;
+  color: #f3d9a6;
+  line-height: 1.1;
+}
+.level span {
+  font-size: 15px;
+  color: #9ba4b1;
+}
+.rune-name {
+  margin: 10px 0;
+  color: #bfc6d0;
+  font-size: 13px;
+}
+.rune-attr {
+  display: inline-block;
+  border: 1px solid #59616e;
+  border-radius: 100px;
+  padding: 5px 13px;
+  font-size: 11px;
+  color: #d6dce5;
+  margin-bottom: 17px;
+}
+.prob {
+  background: #10141b;
+  border: 1px solid #303744;
+  border-radius: 9px;
+  padding: 12px;
+  text-align: left;
+  font-size: 12px;
+  color: #aab3c0;
+}
+.prob h2 {
+  color: #f0d6a2;
+  display: block;
+  margin-bottom: 8px;
+}
+.prob-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.prob-grid div {
+  display: flex;
+  justify-content: space-between;
+}
+.action-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+.action-row button {
+  flex: 1;
+}
+.inventory {
+  padding: 18px;
+}
+.inventory-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.inventory-title h2 {
+  margin: 0;
+  font-family: "Gowun Batang";
+  font-size: 18px;
+  color: #e8d2a5;
+}
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.inv-card {
+  background: #10141b;
+  border: 1px solid #303744;
+  border-radius: 9px;
+  padding: 11px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+.inv-card.active {
+  border-color: #e5b66e;
+  box-shadow: 0 0 0 1px #e5b66e33;
+}
+.inv-card svg {
+  width: 55px;
+  height: 55px;
+  display: block;
+  margin: 0 auto 5px;
+}
+.inv-card b {
+  font-size: 13px;
+}
+.inv-card small {
+  display: block;
+  color: #929cac;
+  font-size: 10px;
+  margin-top: 3px;
+}
+.empty {
+  padding: 22px;
+  color: #7f8998;
+  text-align: center;
+  border: 1px dashed #39404d;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  background: #0b0e14ed;
+  backdrop-filter: blur(15px);
+  border-top: 1px solid #343b48;
+  display: flex;
+  justify-content: center;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  gap: 8px;
+}
+.nav-btn {
+  width: 150px;
+  background: transparent;
+  border-color: transparent;
+  color: #9099a7;
+  box-shadow: none;
+}
+.nav-btn.active {
+  color: #f1d6a0;
+  background: #242833;
+  border-color: #4a4f5a;
+}
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.shop-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.shop-card h2 {
+  margin: 0;
+  color: #eed5a4;
+  font-family: "Gowun Batang";
+  font-size: 17px;
+}
+.shop-card p {
+  margin: 0;
+  color: #9ca6b4;
+  font-size: 12px;
+  line-height: 1.7;
+  min-height: 40px;
+}
+.price {
+  color: #f1b66f;
+  font-weight: 900;
+  font-size: 13px;
+}
+.qty {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.qty button {
+  padding: 5px 8px;
+  font-size: 11px;
+}
+.qty button[aria-pressed="true"] {
+  border-color: var(--gold);
+  color: #f4d6a0;
+}
+.shop-card button.buy {
+  width: 100%;
+}
+.notice {
+  padding: 11px 14px;
+  border: 1px solid #47404a;
+  background: #201b22;
+  color: #c7b8a8;
+  border-radius: 8px;
+  font-size: 12px;
+  margin: 14px 0;
+}
+.display-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.exhibit-card {
+  padding: 17px;
+}
+.exhibit-card textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  background: #0e1219;
+  color: #e9e7e1;
+  border: 1px solid #3a414e;
+  border-radius: 8px;
+  padding: 10px;
+  font: 12px "Noto Sans KR";
+  margin: 10px 0;
+}
+.exhibit-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.exhibit-item {
+  border: 1px solid #3b424f;
+  background: #11151c;
+  border-radius: 10px;
+  padding: 13px;
+  text-align: center;
+}
+.exhibit-item svg {
+  width: 90px;
+  height: 90px;
+}
+.exhibit-item h3 {
+  margin: 5px 0;
+  color: #e8c88e;
+  font-size: 13px;
+}
+.exhibit-item p {
+  font-size: 11px;
+  color: #9aa4b2;
+  min-height: 28px;
+}
+.exhibit-item button {
+  font-size: 11px;
+  padding: 6px;
+}
+.log {
+  font-size: 12px;
+  color: #9da7b5;
+  line-height: 1.8;
+  max-height: 120px;
+  overflow: auto;
+}
+.log .good {
+  color: #a5d5b0;
+}
+.log .bad {
+  color: #e59a92;
+}
+.log .crit {
+  color: #f6d276;
+}
+.toast {
+  position: fixed;
+  top: 22px;
+  left: 50%;
+  transform: translate(-50%, -20px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  padding: 12px 20px;
+  border: 1px solid #a17c49;
+  background: #1e1b18;
+  color: #f4d7a1;
+  border-radius: 10px;
+  font-weight: 900;
+  box-shadow: 0 12px 35px #0008;
+  transition: 0.25s;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.result-text {
+  position: absolute;
+  z-index: 3;
+  font-family: "Gowun Batang";
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 3px 12px #000;
+  animation: floatup 1.2s forwards;
+  pointer-events: none;
+}
+.result-text.good {
+  color: #9ce3b0;
+}
+.result-text.crit {
+  color: #ffe58c;
+}
+.result-text.bad {
+  color: #d9dce3;
+}
+.result-text.boom {
+  color: #ff8b78;
+}
+@keyframes floatup {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1);
+  }
+}
+footer {
+  text-align: center;
+  color: #586170;
+  font-size: 10px;
+  padding: 25px;
+}
+@media (max-width: 800px) {
+  .site-header {
+    padding: 18px 14px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  main {
+    padding: 8px 12px 100px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .forge-body {
+    grid-template-columns: 1fr;
+  }
+  .rune-stage {
+    min-height: 250px;
+  }
+  .rune-svg {
+    height: 260px;
+  }
+  .section-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .display-layout {
+    grid-template-columns: 1fr;
+  }
+  .exhibit-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .wallet {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 430px) {
+  .section-grid {
+    grid-template-columns: 1fr;
+  }
+  .inventory-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .nav-btn {
+    width: auto;
+    flex: 1;
+    padding: 11px 5px;
+    font-size: 12px;
+  }
+  .level {
+    font-size: 38px;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:where(button, a, select, textarea):focus-visible {
+  outline: 2px solid #f5d393;
+  outline-offset: 3px;
+}
+
+:where(main, h1, #collectionTitle):focus {
+  outline: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #f4d9a3;
+  color: #17181d;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid white;
+}
+
+button:not(.inv-card),
+select {
+  min-height: 44px;
+}
+
+button:disabled {
+  opacity: 1;
+  color: #99a2af;
+  background: #222731;
+  border-color: #424a58;
+  box-shadow: none;
+}
+
+main {
+  padding-bottom: calc(100px + env(safe-area-inset-bottom));
+}
+
+.site-header,
+main {
+  padding-left: max(14px, env(safe-area-inset-left));
+  padding-right: max(14px, env(safe-area-inset-right));
+}
+
+.brand small,
+footer {
+  color: #9da7b7;
+}
+
+.brand small {
+  letter-spacing: 0.19em;
+}
+
+.wallet {
+  flex-shrink: 0;
+}
+
+.gem {
+  flex-shrink: 0;
+}
+
+.panel-head h1 {
+  font-size: clamp(20px, 3vw, 24px);
+}
+
+.level strong {
+  font-weight: inherit;
+}
+
+.rune-art {
+  display: grid;
+  width: 100%;
+  place-items: center;
+}
+
+.rune-svg {
+  display: block;
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.rune-svg.ether-rune.hit {
+  animation:
+    hit 0.48s ease-out,
+    etherHue 4s linear infinite;
+}
+
+.rune-attr {
+  margin-top: 0;
+  border-color: currentColor;
+}
+
+.prob h2 {
+  font-family: inherit;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.prob-grid {
+  margin: 0;
+  gap: 5px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.prob-grid div {
+  flex-wrap: wrap;
+  gap: 2px 5px;
+}
+
+.prob-grid dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.prob-note {
+  margin: 0;
+  color: #f0d6a2;
+}
+
+.prob-grid + .prob-note {
+  margin-top: 8px;
+}
+
+.action-row > button {
+  min-width: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+#salePrice,
+#newRunePrice {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.book-button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #49371f;
+  color: #ffdfa2;
+}
+
+.book-stock {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.forge-cost {
+  margin: 12px 0 0;
+  color: #eab96f;
+  font-size: 12px;
+}
+
+.sale-note {
+  margin: 6px 0 0;
+  color: #aab3c0;
+  font-size: 11px;
+}
+
+.inventory-title {
+  gap: 8px;
+}
+
+.inventory-grid,
+.section-grid,
+.exhibit-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.inv-card {
+  padding-inline: 6px;
+  color: var(--text);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.rune-stage {
+  min-height: 280px;
+}
+
+.rune-stage .rune-svg {
+  width: min(100%, 310px);
+}
+
+.rune-stage:has(.broken) .rune-art {
+  animation: reveal-rune 0.72s both;
+}
+
+@keyframes reveal-rune {
+  0%,
+  75% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.forge-effect {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.forge-effect .broken {
+  position: absolute;
+  z-index: 1;
+}
+
+.result-text {
+  z-index: 7;
+}
+
+.record {
+  padding: 16px 20px;
+}
+
+.record h2,
+.exhibit-card h2 {
+  margin: 4px 0 10px;
+  font:
+    700 19px "Gowun Batang",
+    serif;
+  color: #e9d1a3;
+}
+
+.record-empty,
+.exhibit-hint {
+  margin: 0 0 10px;
+  color: #adb7c5;
+  font-size: 13px;
+}
+
+.log {
+  max-height: 360px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.log li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.log time {
+  margin-right: 5px;
+  color: #aab3c0;
+}
+
+.section-grid,
+.display-layout {
+  padding: 16px;
+}
+
+.notice {
+  margin: 16px 16px 0;
+  line-height: 1.7;
+}
+
+.shop-card p {
+  flex: 1;
+  min-height: 0;
+}
+
+.qty {
+  gap: 6px;
+}
+
+.qty button {
+  flex: 1;
+}
+
+.shop-pricing {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+}
+
+.shop-pricing .gem {
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+}
+
+.discount {
+  color: #a5d5b0;
+  font-size: 12px;
+}
+
+.affordability {
+  color: #efb3a4;
+}
+
+.exhibit-card {
+  min-width: 0;
+  padding: 12px;
+}
+
+.exhibit-card label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 13px;
+  color: #dadfe8;
+}
+
+.exhibit-card label span {
+  color: #adb7c5;
+}
+
+.exhibit-card select {
+  display: block;
+  width: 100%;
+  border: 1px solid #626c7c;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: #10141b;
+  color-scheme: dark;
+}
+
+.exhibit-card textarea {
+  display: block;
+  margin: 0 0 10px;
+  border-color: #626c7c;
+  font-size: 14px;
+}
+
+.exhibit-card textarea::placeholder {
+  color: #a7b1c0;
+}
+
+.exhibit-item svg {
+  width: min(100%, 90px);
+  height: auto;
+  margin-inline: auto;
+}
+
+.exhibit-item p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #aab3c0;
+}
+
+.toast {
+  width: max-content;
+  max-width: calc(100% - 28px);
+  top: calc(12px + env(safe-area-inset-top));
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .forge-body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .rune-stage {
+    min-height: 220px;
+  }
+
+  .section-grid,
+  .exhibit-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .log {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 520px) {
+  .forge-body,
+  .section-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rune-stage .rune-svg {
+    width: min(100%, 230px);
+  }
+
+  .exhibit-card {
+    padding: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  button:hover:not(:disabled) {
+    transform: none;
+  }
+}
